@@ -1,10 +1,10 @@
 const sql = require('mssql');
 
 const config = {
-    user: 'Jimena',
-    password: 'jimena123',
-    server: 'tiusr11pl.cuc-carrera-ti.ac.cr',
-    database: 'AromasdeCafe',
+    user: process.env.DB_USER, // Usando variable de entorno para mayor seguridad
+    password: process.env.DB_PASSWORD, // Usando variable de entorno para mayor seguridad
+    server: process.env.DB_SERVER, // Usando variable de entorno para mayor seguridad
+    database: process.env.DB_DATABASE, // Usando variable de entorno para mayor seguridad
     options: {
         encrypt: true,
         trustServerCertificate: true
@@ -17,5 +17,5 @@ const poolConnect = sql.connect(config);
 module.exports = {
     sql,
     config,
-    poolConnect // <-- AÑADIR ESTO
+    poolConnect
 };
